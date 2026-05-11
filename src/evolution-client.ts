@@ -11,6 +11,10 @@ export interface InstanceInfo {
   };
 }
 
+export interface PairingCodeResponse {
+  code: string;
+}
+
 export interface ConnectionState {
   instance: {
     instanceName: string;
@@ -68,5 +72,12 @@ export class EvolutionClient {
 
   async logoutInstance(): Promise<void> {
     await this.http.delete(`/instance/logout/${this.instanceName}`);
+  }
+
+  async getPairingCode(phoneNumber: string): Promise<PairingCodeResponse> {
+    const response = await this.http.post(`/instance/pairingCode/${this.instanceName}`, {
+      phoneNumber,
+    });
+    return response.data;
   }
 }
