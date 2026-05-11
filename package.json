@@ -8,7 +8,11 @@
     "start": "node dist/index.js",
     "dev": "ts-node src/index.ts",
     "connect": "ts-node src/index.ts",
-    "pairing": "ts-node src/pairing-code.ts"
+    "pairing": "ts-node src/pairing-code.ts",
+    "ploomes:sync": "ts-node src/ploomes-sync.ts sync",
+    "ploomes:contacts": "ts-node src/ploomes-sync.ts contacts",
+    "ploomes:deals": "ts-node src/ploomes-sync.ts deals",
+    "ploomes:tasks": "ts-node src/ploomes-sync.ts tasks"
   },
   "dependencies": {
     "axios": "^1.7.2",
